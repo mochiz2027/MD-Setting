@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>모치즈 비서실</title>
+  <meta name="theme-color" content="#2C221E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <style>
+    :root {
+      --bg: #FBF7F0;
+      --surface: #FFFFFF;
+      --surface-2: #F4EDE2;
+      --text: #2C221E;
+      --muted: #7B6B63;
+      --border: #E8DDD0;
+      --accent: #C83E37;
+      --accent-2: #E09F3E;
+      --neon: #0EA5E9;
+      --ok: #1F8A5B;
+      --shadow: 0 8px 24px rgba(44, 34, 30, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #181412;
+      --surface: #241E1B;
+      --surface-2: #2F2723;
+      --text: #F7F1EA;
+      --muted: #B6A69B;
+      --border: #3B312C;
+      --accent: #E25850;
+      --accent-2: #F0B454;
+      --neon: #38BDF8;
+      --ok: #34D399;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent-2);
+      box-shadow: var(--shadow);
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .install-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      display: none;
+    }
+    .install-btn.show { display: inline-flex; }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .hero-media {
+      position: relative;
+      background: #EFE3D2;
+      min-height: 220px;
+      max-height: 340px;
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .status-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(24, 20, 18, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+    .hero-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .clock {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .date-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .greeting {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Inputs & Buttons */
+    .row-form {
+      display: flex;
+      gap: 8px;
+    }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-2);
+    }
+    .btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Todo List */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .todo-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .todo-text {
+      flex: 1;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Memo */
+    textarea.memo-box {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Quick Links */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .link-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .link-chip a {
+      color: inherit;
+      text-decoration: none;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Studio / Order Board */
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .tag.wait { background: rgba(224, 159, 62, 0.2); color: #B47214; }
+    .tag.doing { background: rgba(14, 165, 233, 0.18); color: #0284C7; }
+    .tag.done { background: rgba(31, 138, 91, 0.18); color: #1F8A5B; }
+    body.dark .tag.wait { color: #F0B454; }
+    body.dark .tag.doing { color: #38BDF8; }
+    body.dark .tag.done { color: #34D399; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="./assets/icon-192.png" alt="모치즈 비서실" />
+        <div>
+          <div class="brand-title">모치즈 비서실</div>
+          <div class="brand-sub">mochiz Office Dashboard</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="icon-btn install-btn">📲 앱 설치</button>
+        <button id="themeBtn" class="icon-btn">🌙 다크</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-media">
+        <img src="./assets/office.jpg" alt="산타 고양이 비서실" />
+        <div class="status-pill"><span class="dot"></span> 비서실 가동 중</div>
+      </div>
+      <div class="hero-body">
+        <div>
+          <div id="clock" class="clock">00:00</div>
+          <div id="dateLine" class="date-line">-</div>
+        </div>
+        <div id="greeting" class="greeting">수병님, 오늘도 비서실이 준비되어 있어요.</div>
+        <div class="summary-row">
+          <div class="stat">
+            <div id="statTodo" class="stat-num">0</div>
+            <div class="stat-label">남은 할 일</div>
+          </div>
+          <div class="stat">
+            <div id="statBoard" class="stat-num">0</div>
+            <div class="stat-label">진행 프로젝트</div>
+          </div>
+          <div class="stat">
+            <div id="statLinks" class="stat-num">0</div>
+            <div class="stat-label">빠른 링크</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <!-- 오늘의 할 일 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">✅ 오늘의 할 일</div>
+          <span id="todoMeta" class="card-meta">0개</span>
+        </div>
+        <form id="todoForm" class="row-form">
+          <input id="todoInput" type="text" placeholder="할 일을 입력하고 추가..." required />
+          <button class="btn" type="submit">추가</button>
+        </form>
+        <div id="todoList" class="list"></div>
+      </section>
+
+      <!-- 작업 / 샘플 보드 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">💡 작업 &amp; 샘플 보드</div>
+          <span class="card-meta">상태 탭해서 변경</span>
+        </div>
+        <form id="boardForm" class="row-form">
+          <input id="boardInput" type="text" placeholder="예: LED 시안 확인, 라이트박스 샘플..." required />
+          <button class="btn" type="submit">등록</button>
+        </form>
+        <div id="boardList" class="list"></div>
+      </section>
+
+      <!-- 빠른 메모 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">📝 빠른 메모</div>
+          <span id="memoSaved" class="card-meta">자동 저장</span>
+        </div>
+        <textarea id="memoBox" class="memo-box" placeholder="급한 메모, 아이디어, 연락처 등을 적어두세요. 기기에 자동 저장됩니다."></textarea>
+      </section>
+
+      <!-- 자주 쓰는 링크 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">🔗 자주 쓰는 링크</div>
+          <button id="toggleLinkForm" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:0.78rem;">+ 추가</button>
+        </div>
+        <form id="linkForm" class="row-form" style="display:none;flex-direction:column;">
+          <input id="linkTitle" type="text" placeholder="이름 (예: 깃허브)" required />
+          <div class="row-form">
+            <input id="linkUrl" type="url" placeholder="https://..." required />
+            <button class="btn" type="submit">저장</button>
+          </div>
+        </form>
+        <div id="linksGrid" class="links-grid"></div>
+      </section>
+    </main>
+
+    <div class="footer-note">
+      데이터는 현재 기기 브라우저에 안전하게 저장됩니다 · mochiz Office PWA
+    </div>
+  </div>
+
+  <script>
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.add('show');
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.remove('show');
+    });
+
+    // Theme
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('mochiz_theme') || 'light';
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️ 라이트';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('mochiz_theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️ 라이트' : '🌙 다크';
+    });
+
+    // Clock & Greeting
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hh}:${mm}`;
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      document.getElementById('dateLine').textContent =
+        `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+
+      const h = now.getHours();
+      let greet = '수병님, 오늘도 비서실이 준비되어 있어요.';
+      if (h < 6) greet = '수병님, 늦은 밤에도 비서실 불은 켜져 있어요.';
+      else if (h < 12) greet = '좋은 아침이에요, 수병님! 오늘 일정을 정리해 볼까요?';
+      else if (h < 18) greet = '수병님, 오후 업무도 막힘없이 챙겨드릴게요.';
+      else greet = '수병님, 오늘 하루도 고생 많으셨어요.';
+      document.getElementById('greeting').textContent = greet;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Todos
+    let todos = JSON.parse(localStorage.getItem('mochiz_todos') || 'null') || [
+      { id: 1, text: '갤럭시 홈 화면에 비서실 웹앱 추가하기', done: false },
+      { id: 2, text: '오늘 처리할 일 메모해 두기', done: false }
+    ];
+    const todoList = document.getElementById('todoList');
+    function renderTodos() {
+      localStorage.setItem('mochiz_todos', JSON.stringify(todos));
+      const remain = todos.filter(t => !t.done).length;
+      document.getElementById('statTodo').textContent = remain;
+      document.getElementById('todoMeta').textContent = `${remain}개 남음`;
+      todoList.innerHTML = '';
+      todos.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'todo-item' + (item.done ? ' done' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = item.done;
+        cb.onchange = () => { item.done = cb.checked; renderTodos(); };
+        const span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = item.text;
+        const del = document.createElement('button');
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.onclick = () => { todos = todos.filter(t => t.id !== item.id); renderTodos(); };
+        div.append(cb, span, del);
+        todoList.appendChild(div);
+      });
+    }
+    document.getElementById('todoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.unshift({ id: Date.now(), text, done: false });
+      input.value = '';
+      renderTodos();
+    });
+    renderTodos();
+
+    // Board
+    const STATES = [
+      { key: 'wait', label: '대기' },
+      { key: 'doing', label: '진행 중' },
+      { key: 'done', label: '완료' }
+    ];
+    let board = JSON.parse(localStorage.getItem('mochiz_board') || 'null') || [
+      { id: 1, text: 'LED & 라이트박스 샘플 체크', state: 'doing' },
+      { id: 2, text: '미니 샘플북 정리', state: 'wait' }
+    ];
+    const boardList = document.getElementById('boardList');
+    function renderBoard() {
+      localStorage.setItem('mochiz_board', JSON.stringify(board));
+      document.getElementById('statBoard').textContent = board.filter(b => b.state !== 'done').length;
+      boardList.innerHTML = '';
+      board.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'todo-item';
+        const st = STATES.find(s => s.key === item.state) || STATES[0];
+        const tag = document.createElement('span');
+        tag.className = `tag ${st.key}`;
+        tag.textContent = st.label;
+        tag.onclick = () => {
+          const idx = STATES.findIndex(s => s.key === item.state);
+          item.state = STATES[(idx + 1) % STATES.length].key;
+          renderBoard();
+        };
+        const span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = item.text;
+        const del = document.createElement('button');
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.onclick = () => { board = board.filter(b => b.id !== item.id); renderBoard(); };
+        div.append(tag, span, del);
+        boardList.appendChild(div);
+      });
+    }
+    document.getElementById('boardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('boardInput');
+      const text = input.value.trim();
+      if (!text) return;
+      board.unshift({ id: Date.now(), text, state: 'wait' });
+      input.value = '';
+      renderBoard();
+    });
+    renderBoard();
+
+    // Memo
+    const memoBox = document.getElementById('memoBox');
+    const memoSaved = document.getElementById('memoSaved');
+    memoBox.value = localStorage.getItem('mochiz_memo') || '';
+    let memoTimer = null;
+    memoBox.addEventListener('input', () => {
+      memoSaved.textContent = '저장 중...';
+      clearTimeout(memoTimer);
+      memoTimer = setTimeout(() => {
+        localStorage.setItem('mochiz_memo', memoBox.value);
+        const now = new Date();
+        memoSaved.textContent = `저장됨 ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      }, 300);
+    });
+
+    // Links
+    let links = JSON.parse(localStorage.getItem('mochiz_links') || 'null') || [
+      { id: 1, title: 'GitHub MD-Setting', url: 'https://github.com/mochiz2027/MD-Setting' },
+      { id: 2, title: '네이버', url: 'https://www.naver.com' },
+      { id: 3, title: '구글', url: 'https://www.google.com' }
+    ];
+    const linksGrid = document.getElementById('linksGrid');
+    const linkForm = document.getElementById('linkForm');
+    document.getElementById('toggleLinkForm').addEventListener('click', () => {
+      linkForm.style.display = linkForm.style.display === 'none' ? 'flex' : 'none';
+    });
+    function renderLinks() {
+      localStorage.setItem('mochiz_links', JSON.stringify(links));
+      document.getElementById('statLinks').textContent = links.length;
+      linksGrid.innerHTML = '';
+      links.forEach(item => {
+        const wrap = document.createElement('div');
+        wrap.className = 'link-chip';
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = item.title;
+        const del = document.createElement('button');
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.onclick = () => { links = links.filter(l => l.id !== item.id); renderLinks(); };
+        wrap.append(a, del);
+        linksGrid.appendChild(wrap);
+      });
+    }
+    linkForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('linkTitle').value.trim();
+      const url = document.getElementById('linkUrl').value.trim();
+      if (!title || !url) return;
+      links.push({ id: Date.now(), title, url });
+      document.getElementById('linkTitle').value = '';
+      document.getElementById('linkUrl').value = '';
+      linkForm.style.display = 'none';
+      renderLinks();
+    });
+    renderLinks();
+  </script>
+</body>
+</html>
