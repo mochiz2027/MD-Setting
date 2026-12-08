@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mochiz-office-v1';
+const CACHE_NAME = 'mochiz-office-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,15 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+
+  // 새벽 브리핑 데이터는 항상 네트워크에서 새로 받는다 (캐시에 쌓지 않음)
+  if (url.origin === self.location.origin && url.pathname.endsWith('/briefing.json')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {

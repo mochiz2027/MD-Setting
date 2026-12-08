@@ -378,6 +378,158 @@
     body.dark .tag.doing { color: #38BDF8; }
     body.dark .tag.done { color: #34D399; }
 
+    /* 새벽 브리핑 */
+    .briefing {
+      background:
+        radial-gradient(circle at 8% 0%, rgba(224, 159, 62, 0.16), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(200, 62, 55, 0.10), transparent 38%),
+        var(--surface);
+      gap: 14px;
+    }
+    .briefing-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .briefing-refresh {
+      padding: 4px 9px;
+      font-size: 0.9rem;
+      line-height: 1;
+      border-radius: 10px;
+    }
+    .briefing-refresh:disabled { opacity: 0.5; }
+    .briefing-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .briefing-loading, .briefing-error {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      line-height: 1.55;
+    }
+    .briefing-error { color: var(--accent); }
+
+    .wx-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .wx-grid { grid-template-columns: 1fr; }
+    }
+    .wx-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wx-tile.main {
+      border-color: rgba(224, 159, 62, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(224, 159, 62, 0.18);
+    }
+    .wx-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    body.dark .wx-tag { color: var(--accent-2); }
+    .wx-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wx-icon { font-size: 1.9rem; line-height: 1; }
+    .wx-temp {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .wx-temp .low {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .wx-cond { font-size: 0.86rem; font-weight: 700; }
+    .wx-sub { font-size: 0.76rem; color: var(--muted); }
+    .wx-summary { font-size: 0.8rem; line-height: 1.5; color: var(--text); }
+    .air-line {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 9px 12px;
+      line-height: 1.45;
+    }
+    .attribution {
+      font-size: 0.66rem;
+      color: var(--muted);
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+    .attribution a { color: inherit; }
+
+    .bf-block { display: flex; flex-direction: column; gap: 8px; }
+    .bf-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bf-title { font-size: 0.84rem; font-weight: 800; }
+    .bf-note { font-size: 0.7rem; color: var(--muted); text-align: right; }
+    .bf-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border-radius: 12px;
+    }
+    .bf-when {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(224, 159, 62, 0.2);
+      color: #B47214;
+    }
+    body.dark .bf-when { color: #F0B454; }
+    .bf-when.high {
+      background: rgba(200, 62, 55, 0.16);
+      color: #C83E37;
+    }
+    body.dark .bf-when.high { color: #E25850; }
+    .bf-text { flex: 1; min-width: 0; }
+    .bf-name { font-size: 0.88rem; font-weight: 700; word-break: break-word; }
+    .bf-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .mail-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 3px;
+    }
+    .mail-from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bf-empty { font-size: 0.8rem; color: var(--muted); padding: 2px 2px 4px; }
+
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
@@ -427,6 +579,20 @@
             <div class="stat-label">빠른 링크</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 🌙 새벽 브리핑 -->
+    <section class="card briefing" id="briefingCard">
+      <div class="card-head">
+        <div class="card-title">🌙 새벽 브리핑</div>
+        <div class="briefing-tools">
+          <span id="briefingUpdated" class="card-meta">불러오는 중...</span>
+          <button id="briefingRefresh" class="icon-btn briefing-refresh" type="button" title="새로고침" aria-label="브리핑 새로고침">↻</button>
+        </div>
+      </div>
+      <div id="briefingBody" class="briefing-body">
+        <div class="briefing-loading">브리핑을 불러오는 중...</div>
       </div>
     </section>
 
@@ -692,6 +858,185 @@
       renderLinks();
     });
     renderLinks();
+
+    // 🌙 새벽 브리핑 (briefing.json)
+    const WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    const WX_ICONS = [
+      [/thunder|storm|뇌우|번개/i, '⛈️'],
+      [/snow|flurr|눈/i, '❄️'],
+      [/rain|shower|drizzle|비|이슬비/i, '🌧️'],
+      [/fog|안개/i, '🌫️'],
+      [/partly cloudy|구름 조금/i, '⛅'],
+      [/mostly cloudy|대체로 흐림/i, '🌥️'],
+      [/cloudy|흐림/i, '☁️'],
+      [/clear|sunny|맑음/i, '☀️']
+    ];
+    const WX_KO = [
+      [/thunder|storm/i, '천둥번개'],
+      [/drizzle/i, '이슬비'],
+      [/showers?/i, '소나기'],
+      [/rain/i, '비'],
+      [/flurries/i, '눈발'],
+      [/snow/i, '눈'],
+      [/fog/i, '안개'],
+      [/partly cloudy/i, '구름 조금'],
+      [/mostly cloudy/i, '대체로 흐림'],
+      [/cloudy/i, '흐림'],
+      [/clear/i, '맑음'],
+      [/sunny/i, '맑음']
+    ];
+    function wxIcon(c) {
+      const s = String(c || '');
+      for (const [re, icon] of WX_ICONS) if (re.test(s)) return icon;
+      return '🌡️';
+    }
+    function wxKo(c) {
+      const s = String(c || '').trim();
+      if (!s) return '—';
+      for (const [re, ko] of WX_KO) if (re.test(s)) return ko;
+      return s;
+    }
+    function dayLabel(o) {
+      if (!o) return '';
+      if (o.date) {
+        const d = new Date(o.date + 'T00:00:00');
+        if (!isNaN(d)) return `${d.getMonth() + 1}/${d.getDate()} (${WEEK_KO[d.getDay()]})`;
+      }
+      return o.weekday || '';
+    }
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, m => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+      ));
+    }
+    function numOf() {
+      for (let i = 0; i < arguments.length; i++) {
+        const v = arguments[i];
+        if (typeof v === 'number' && !isNaN(v)) return v;
+      }
+      return null;
+    }
+    function normDay(o) {
+      if (!o || typeof o !== 'object') return null;
+      return {
+        date: o.date || '',
+        weekday: o.weekday || '',
+        condition: o.condition || o.status || o.weather || '',
+        low: numOf(o.low, o.low_c, o.min, o.min_c, o.temp_min),
+        high: numOf(o.high, o.high_c, o.max, o.max_c, o.temp_max),
+        rain: numOf(o.precipitation_chance, o.precip_chance, o.pop, o.rain_chance),
+        summary: o.summary || o.memo || o.detail || ''
+      };
+    }
+    function normWeather(w) {
+      const out = { today: null, tomorrow: null, air: '' };
+      if (!w) return out;
+      if (Array.isArray(w)) {
+        out.today = normDay(w[0]);
+        out.tomorrow = normDay(w[1]);
+      } else {
+        out.today = normDay(w.today) || (Array.isArray(w.days) ? normDay(w.days[0]) : null);
+        out.tomorrow = normDay(w.tomorrow || w.next) || (Array.isArray(w.days) ? normDay(w.days[1]) : null);
+        const a = w.air_quality || w.air;
+        if (typeof a === 'string') out.air = a;
+        else if (a) out.air = a.summary || a.text || '';
+      }
+      return out;
+    }
+    function tempText(o) {
+      if (!o) return '';
+      const high = o.high == null ? '–' : `${o.high}°`;
+      const low = o.low == null ? '' : `<span class="low"> / ${o.low}°</span>`;
+      return `${high}${low}`;
+    }
+    function wxTile(o, tag, main) {
+      if (!o) return '';
+      const parts = [];
+      parts.push(`<div class="wx-tile${main ? ' main' : ''}">`);
+      parts.push(`<div class="wx-tag">${esc(tag)}${dayLabel(o) ? ' · ' + esc(dayLabel(o)) : ''}</div>`);
+      parts.push('<div class="wx-main">');
+      parts.push(`<span class="wx-icon">${wxIcon(o.condition)}</span>`);
+      parts.push(`<div><div class="wx-temp">${tempText(o)}</div><div class="wx-cond">${esc(wxKo(o.condition))}</div></div>`);
+      parts.push('</div>');
+      if (o.rain != null) parts.push(`<div class="wx-sub">☔ 강수확률 ${esc(o.rain)}%</div>`);
+      if (o.summary) parts.push(`<div class="wx-summary">${esc(o.summary)}</div>`);
+      parts.push('</div>');
+      return parts.join('');
+    }
+    function updatedLabel(v) {
+      if (!v) return '새벽 3:30 자동 업데이트';
+      const d = new Date(v);
+      if (isNaN(d)) return String(v);
+      const p = n => String(n).padStart(2, '0');
+      return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 업데이트`;
+    }
+    function renderBriefing(b) {
+      const body = document.getElementById('briefingBody');
+      document.getElementById('briefingUpdated').textContent = updatedLabel(b.updated_at);
+      const wx = normWeather(b.weather);
+      const html = [];
+
+      if (wx.tomorrow || wx.today) {
+        html.push('<div class="wx-grid">');
+        html.push(wxTile(wx.tomorrow, '내일', true));
+        html.push(wxTile(wx.today, '오늘', false));
+        html.push('</div>');
+        if (wx.air) html.push(`<div class="air-line">😷 ${esc(wx.air)}</div>`);
+        html.push('<div class="attribution">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">&#xF8FF; Weather</a> · 대기질 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea · 한국환경공단</a></div>');
+      } else {
+        html.push('<div class="briefing-loading">날씨 정보가 아직 없어요. 새벽 3시 30분 업데이트를 기다려 주세요.</div>');
+      }
+
+      // 일정 · 챙길 일
+      const sch = b.schedule || {};
+      const schItems = Array.isArray(sch) ? sch : (Array.isArray(sch.items) ? sch.items : []);
+      const schNote = Array.isArray(sch) ? '' : (sch.note || '');
+      html.push('<div class="bf-block">');
+      html.push(`<div class="bf-head"><span class="bf-title">📅 일정 · 챙길 일</span>${schNote ? `<span class="bf-note">${esc(schNote)}</span>` : ''}</div>`);
+      if (schItems.length) {
+        schItems.forEach(it => {
+          const when = it.when || it.date || it.due || '예정';
+          const high = it.priority === 'high' || it.urgent === true;
+          html.push(`<div class="bf-item"><span class="bf-when${high ? ' high' : ''}">${esc(when)}</span><div class="bf-text"><div class="bf-name">${esc(it.title || it.text || '')}</div>${it.detail ? `<div class="bf-desc">${esc(it.detail)}</div>` : ''}</div></div>`);
+        });
+      } else {
+        html.push('<div class="bf-empty">지금 챙길 일정은 없어요.</div>');
+      }
+      html.push('</div>');
+
+      // 중요 메일
+      const mails = Array.isArray(b.emails) ? b.emails : (Array.isArray(b.mail) ? b.mail : []);
+      html.push('<div class="bf-block">');
+      html.push('<div class="bf-head"><span class="bf-title">✉️ 중요 메일</span></div>');
+      if (mails.length) {
+        mails.forEach(m => {
+          html.push(`<div class="bf-item"><div class="bf-text"><div class="bf-name">${esc(m.subject || m.title || '(제목 없음)')}</div>${m.summary ? `<div class="bf-desc">${esc(m.summary)}</div>` : ''}<div class="mail-meta"><span class="mail-from">${esc(m.from || m.sender || '')}</span><span>${esc(m.date || '')}</span></div></div></div>`);
+        });
+      } else {
+        html.push('<div class="bf-empty">새로 챙길 메일은 없어요.</div>');
+      }
+      html.push('</div>');
+
+      body.innerHTML = html.join('');
+    }
+    async function loadBriefing() {
+      const body = document.getElementById('briefingBody');
+      const meta = document.getElementById('briefingUpdated');
+      const btn = document.getElementById('briefingRefresh');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`./briefing.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        renderBriefing(await res.json());
+      } catch (err) {
+        meta.textContent = '매일 새벽 3:30';
+        body.innerHTML = '<div class="briefing-error">브리핑을 불러오지 못했어요. 네트워크를 확인하고 ↻ 를 눌러 주세요.<br>매일 새벽 3시 30분에 자동으로 업데이트됩니다.</div>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    document.getElementById('briefingRefresh').addEventListener('click', loadBriefing);
+    loadBriefing();
   </script>
 </body>
 </html>
