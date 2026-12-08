@@ -945,8 +945,8 @@
     }
     function tempText(o) {
       if (!o) return '';
-      const high = o.high == null ? '–' : `${o.high}°`;
-      const low = o.low == null ? '' : `<span class="low"> / ${o.low}°</span>`;
+      const high = o.high == null ? '–' : `↑ ${o.high}°`;
+      const low = o.low == null ? '' : ` <span class="low">↓ ${o.low}°</span>`;
       return `${high}${low}`;
     }
     function wxTile(o, tag, main) {
