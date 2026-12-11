@@ -53,12 +53,18 @@
     }
 
     .app {
-      max-width: 960px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .app {
+        padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+        gap: 14px;
+      }
     }
 
     /* Top Bar */
@@ -117,31 +123,126 @@
     }
     .install-btn.show { display: inline-flex; }
 
-    /* Hero Card */
+    /* Hero — 넓어진 비서실 & 대형 트리 */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 1.1fr 1fr;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
     }
-    @media (max-width: 720px) {
+    @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
     }
     .hero-media {
       position: relative;
-      background: #EFE3D2;
-      min-height: 220px;
-      max-height: 340px;
+      background: #F0E3D0;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
+    @media (max-width: 900px) {
+      .hero-media { aspect-ratio: 4 / 3; }
+    }
+    .hero-media:focus-visible { box-shadow: inset 0 0 0 3px var(--accent-2); }
     .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 50%;
       display: block;
+      transition: filter 0.55s ease, transform 0.6s ease;
+    }
+    @media (max-width: 900px) {
+      .hero-media img { object-position: 47% 50%; }
+    }
+    .hero-media.lit img { filter: brightness(1.08) saturate(1.06); }
+    .hero-media:active img { transform: scale(1.006); }
+
+    /* 트리 불빛 오버레이 */
+    .tree-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 36% 48% at 64% 40%, rgba(255, 222, 156, 0.55), rgba(255, 190, 110, 0.18) 46%, transparent 72%),
+        radial-gradient(ellipse 32% 34% at 20% 62%, rgba(255, 206, 145, 0.22), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      mix-blend-mode: screen;
+    }
+    .hero-media.lit .tree-glow {
+      opacity: 1;
+      animation: treePulse 3.8s ease-in-out infinite;
+    }
+    @keyframes treePulse {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+
+    .sparkles { position: absolute; inset: 0; pointer-events: none; }
+    .sparkles i {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #FFF6DA;
+      box-shadow: 0 0 10px 3px rgba(255, 214, 140, 0.85);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    .hero-media.lit .sparkles i { animation: twinkle 2.4s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.6); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 900px) {
+      .sparkles { display: none; }
+    }
+
+    .tree-hint {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      background: rgba(24, 20, 18, 0.6);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .cat-bubble {
+      position: absolute;
+      left: 17%;
+      top: 27%;
+      max-width: 190px;
+      padding: 10px 13px;
+      border-radius: 16px 16px 16px 4px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #3A2A22;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: left;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+    .cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+    @media (max-width: 900px) {
+      .cat-bubble { left: 6%; top: 22%; max-width: 158px; font-size: 0.74rem; }
     }
     .status-pill {
       position: absolute;
@@ -166,12 +267,96 @@
       box-shadow: 0 0 8px #34D399;
     }
     .hero-body {
-      padding: 20px;
+      padding: clamp(18px, 2.4vw, 28px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      min-width: 0;
     }
+
+    .hero-tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .countdown {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: rgba(200, 62, 55, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(200, 62, 55, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .office-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .tree-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(135deg, rgba(224, 159, 62, 0.16), rgba(200, 62, 55, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .tree-btn:active { transform: scale(0.995); }
+    .tree-btn.on { border-color: rgba(224, 159, 62, 0.6); }
+    .tree-btn-text { min-width: 0; }
+    .tree-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .tree-line {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .switch {
+      position: relative;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.25s ease;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s ease;
+    }
+    .tree-btn.on .switch { background: var(--accent-2); }
+    .tree-btn.on .switch::after { transform: translateX(18px); }
     .clock {
       font-size: 2rem;
       font-weight: 800;
@@ -213,18 +398,18 @@
     /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
     @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -290,7 +475,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 280px;
+      max-height: 320px;
       overflow-y: auto;
     }
     .todo-item {
@@ -555,14 +740,25 @@
     </header>
 
     <section class="hero">
-      <div class="hero-media">
-        <img src="./assets/office.jpg" alt="산타 고양이 비서실" />
-        <div class="status-pill"><span class="dot"></span> 비서실 가동 중</div>
+      <div class="hero-media" id="heroMedia" role="button" tabindex="0" aria-label="대형 크리스마스 트리 불 켜기">
+        <img src="./assets/office-wide.jpg"
+             srcset="./assets/office-wide-768.jpg 768w, ./assets/office-wide.jpg 1536w"
+             sizes="(max-width: 900px) 100vw, 60vw"
+             alt="넓어진 산타 고양이 비서실과 대형 크리스마스 트리" />
+        <div class="tree-glow" aria-hidden="true"></div>
+        <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+        <div class="tree-hint">🎄 트리 눌러서 점등</div>
+        <div class="cat-bubble" id="catBubble">메리 크리스마스!</div>
+        <div class="status-pill"><span class="dot"></span> <span id="statusText">비서실 가동 중</span></div>
       </div>
       <div class="hero-body">
         <div>
           <div id="clock" class="clock">00:00</div>
           <div id="dateLine" class="date-line">-</div>
+        </div>
+        <div class="hero-tagrow">
+          <span id="xmasCount" class="countdown">🎄 크리스마스</span>
+          <span class="office-tag">🏢 넓어진 비서실 · 대형 트리</span>
         </div>
         <div id="greeting" class="greeting">수병님, 오늘도 비서실이 준비되어 있어요.</div>
         <div class="summary-row">
@@ -579,6 +775,13 @@
             <div class="stat-label">빠른 링크</div>
           </div>
         </div>
+        <button id="treeBtn" class="tree-btn" type="button" aria-pressed="false">
+          <span class="tree-btn-text">
+            <span class="tree-btn-main">🎄 대형 트리 점등</span>
+            <span id="treeLine" class="tree-line">트리를 누르면 불이 들어와요.</span>
+          </span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
@@ -709,6 +912,91 @@
     }
     updateClock();
     setInterval(updateClock, 15000);
+
+    // 🎄 크리스마스 카운트다운
+    function updateCountdown() {
+      const el = document.getElementById('xmasCount');
+      if (!el) return;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let xmas = new Date(now.getFullYear(), 11, 25);
+      if (today > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+      const diff = Math.round((xmas - today) / 86400000);
+      el.textContent = diff === 0 ? '🎄 오늘은 크리스마스!' : `🎄 크리스마스 D-${diff}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    // 🎄 대형 트리 점등 인터랙션
+    const heroMedia = document.getElementById('heroMedia');
+    const treeBtn = document.getElementById('treeBtn');
+    const treeLine = document.getElementById('treeLine');
+    const treeBtnMain = treeBtn.querySelector('.tree-btn-main');
+    const statusText = document.getElementById('statusText');
+    const catBubble = document.getElementById('catBubble');
+    const sparkles = document.getElementById('sparkles');
+    const TREE_LINE_ON = [
+      '트리 점등 완료 · 오늘도 반짝이는 하루!',
+      '불을 켰어요. 다시 누르면 잠잠해져요.',
+      '대형 트리가 비서실을 밝히고 있어요.'
+    ];
+    const TREE_BUBBLE_ON = [
+      '메리 크리스마스, 수병님! 🎄',
+      '트리 불 다 켰어요. 환하죠?',
+      '오늘도 비서실은 따뜻해요 ☕'
+    ];
+    const SPARK_POS = [
+      [63, 14], [58, 24], [69, 22], [61, 34], [72, 36], [56, 44],
+      [66, 46], [74, 54], [59, 58], [70, 62], [63, 68], [76, 30]
+    ];
+    let treeIdx = 0;
+    let bubbleTimer = null;
+
+    if (sparkles) {
+      SPARK_POS.forEach(([x, y], i) => {
+        const s = document.createElement('i');
+        s.style.left = x + '%';
+        s.style.top = y + '%';
+        s.style.animationDelay = (i * 0.19).toFixed(2) + 's';
+        sparkles.appendChild(s);
+      });
+    }
+
+    function showBubble(lines) {
+      if (!catBubble) return;
+      catBubble.textContent = lines[Math.floor(Math.random() * lines.length)];
+      catBubble.classList.add('show');
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => catBubble.classList.remove('show'), 4200);
+    }
+
+    function applyTree(lit, greet) {
+      heroMedia.classList.toggle('lit', lit);
+      treeBtn.classList.toggle('on', lit);
+      treeBtn.setAttribute('aria-pressed', lit ? 'true' : 'false');
+      treeBtnMain.textContent = lit ? '🎄 대형 트리 점등됨' : '🎄 대형 트리 점등';
+      statusText.textContent = lit ? '🎄 트리 점등 · 메리 크리스마스' : '비서실 가동 중';
+      treeLine.textContent = lit ? TREE_LINE_ON[treeIdx % TREE_LINE_ON.length] : '트리를 누르면 불이 들어와요.';
+      if (greet) showBubble(lit ? TREE_BUBBLE_ON : ['불은 꺼 두었어요 🌙']);
+    }
+
+    let treeLit = localStorage.getItem('mochiz_tree_lit') === '1';
+    applyTree(treeLit, false);
+
+    function toggleTree() {
+      treeLit = !treeLit;
+      if (treeLit) treeIdx++;
+      localStorage.setItem('mochiz_tree_lit', treeLit ? '1' : '0');
+      applyTree(treeLit, true);
+    }
+    heroMedia.addEventListener('click', toggleTree);
+    heroMedia.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleTree();
+      }
+    });
+    treeBtn.addEventListener('click', toggleTree);
 
     // Todos
     let todos = JSON.parse(localStorage.getItem('mochiz_todos') || 'null') || [

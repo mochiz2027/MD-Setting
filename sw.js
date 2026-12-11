@@ -1,9 +1,10 @@
-const CACHE_NAME = 'mochiz-office-v2';
+const CACHE_NAME = 'mochiz-office-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/office.jpg',
+  './assets/office-wide.jpg',
+  './assets/office-wide-768.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
