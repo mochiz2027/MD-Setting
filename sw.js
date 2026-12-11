@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mochiz-office-v4';
+const CACHE_NAME = 'mochiz-office-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './assets/office-wide-768.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png'
+  // 캐롤 BGM(./assets/carol-bgm.mp3, 약 1.4MB)은 설치 때 미리 받지 않고
+  // 처음 재생할 때 브라우저/서비스워커 캐시에 담는다.
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,8 +41,11 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        // 오디오 구간 요청(206 Partial Content)은 캐시에 넣을 수 없다.
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(event.request))
