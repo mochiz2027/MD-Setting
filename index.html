@@ -1112,6 +1112,8 @@
 
     async function toggleBgm() {
       if (bgmAudio.paused) {
+        bgmLine.textContent = '캐롤을 불러오는 중…';
+        bgmBtn.setAttribute('aria-busy', 'true');
         try {
           await bgmAudio.play();
           bgmIdx++;
@@ -1120,6 +1122,8 @@
         } catch (err) {
           setBgmUI(false);
           bgmLine.textContent = '재생을 시작하지 못했어요. 다시 눌러 주세요.';
+        } finally {
+          bgmBtn.removeAttribute('aria-busy');
         }
       } else {
         bgmAudio.pause();
