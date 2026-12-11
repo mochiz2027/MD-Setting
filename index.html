@@ -223,8 +223,8 @@
 
     .cat-bubble {
       position: absolute;
-      left: 17%;
-      top: 27%;
+      left: 21%;
+      top: 34%;
       max-width: 190px;
       padding: 10px 13px;
       border-radius: 16px 16px 16px 4px;
@@ -242,7 +242,7 @@
     }
     .cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
     @media (max-width: 900px) {
-      .cat-bubble { left: 6%; top: 22%; max-width: 158px; font-size: 0.74rem; }
+      .cat-bubble { left: 17%; top: 34%; max-width: 158px; font-size: 0.74rem; }
     }
     .status-pill {
       position: absolute;
@@ -747,7 +747,7 @@
              alt="넓어진 산타 고양이 비서실과 대형 크리스마스 트리" />
         <div class="tree-glow" aria-hidden="true"></div>
         <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-        <div class="tree-hint">🎄 트리 눌러서 점등</div>
+        <div class="tree-hint" id="treeHint">🎄 트리 눌러서 점등</div>
         <div class="cat-bubble" id="catBubble">메리 크리스마스!</div>
         <div class="status-pill"><span class="dot"></span> <span id="statusText">비서실 가동 중</span></div>
       </div>
@@ -977,6 +977,8 @@
       treeBtnMain.textContent = lit ? '🎄 대형 트리 점등됨' : '🎄 대형 트리 점등';
       statusText.textContent = lit ? '🎄 트리 점등 · 메리 크리스마스' : '비서실 가동 중';
       treeLine.textContent = lit ? TREE_LINE_ON[treeIdx % TREE_LINE_ON.length] : '트리를 누르면 불이 들어와요.';
+      const hint = document.getElementById('treeHint');
+      if (hint) hint.textContent = lit ? '🎄 점등됨 · 눌러서 끄기' : '🎄 트리 눌러서 점등';
       if (greet) showBubble(lit ? TREE_BUBBLE_ON : ['불은 꺼 두었어요 🌙']);
     }
 
