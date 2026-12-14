@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mochiz-office-v5';
+const CACHE_NAME = 'mochiz-office-v6';
 const ASSETS = [
   './',
   './index.html',
